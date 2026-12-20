@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean24/7 - Trade Anything, Anytime</title>
+  <link rel="manifest" href="manifest-2.json">
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#111;color:#fff;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:32px} header h1 span{color:#FFD700}
+header p{color:#ccc;margin:5px 0}
+.search{padding:15px;text-align:center}
+.search input, .form-box input, .form-box select, .form-box textarea{padding:12px;width:90%;max-width:400px;border-radius:10px;border:1px solid #ccc;margin:6px 0;font-size:15px}
+.buttons{text-align:center}
+.buttons button{padding:10px 15px;margin:5px;border:none;border-radius:20px;background:#fff;cursor:pointer}
+.buttons button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#fff;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:cover}
+.card div{padding:10px}
+.card h3{margin:5px 0;font-size:16px}
+.card p{margin:0;color:#666;font-size:13px}
+.price{color:green;font-weight:bold}
+.trade-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:10px;text-decoration:none;border-radius:8px;margin-top:10px;font-weight:bold}
+.post-btn{background:#FFD700;color:#111;border:none;padding:14px 20px;border-radius:20px;font-weight:bold;font-size:16px;width:90%;max-width:400px}
+.form-box{background:#fff;margin:15px;padding:15px;border-radius:12px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>SEAN<span>24/7</span> 🔄</h1>
+<p>Trade Anything, Anytime.</p>
+<p>Clothes, phones, games, shoes - you name it, we trade it.</p>
+<button onclick="showForm()" style="background:#FFD700;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;margin-top:10px">+ Post Your Item - FREE</button>
+</header>
+<div id="formBox" class="form-box hidden">
+<h2>Post Your Item</h2>
+<p>Fill this, it will send to Sean on WhatsApp for approval.</p>
+<input id="sellerName" placeholder="Your Name">
+<input id="itemName" placeholder="Item Name - e.g. iPhone 12">
+<select id="itemCat"><option value="Phones">Phones</option><option value="Clothes">Clothes</option><option value="Games">Games</option><option value="Other">Other</option></select>
+<input id="itemPrice" placeholder="Price or What You Want To Trade For - e.g. UGX 500k or Trade for PS4">
+<input id="itemLoc" placeholder="Location - e.g. Kampala, Ntinda">
+<textarea id="itemDesc" placeholder="Condition / Details - e.g. Good condition, used 6 months"></textarea>
+<br>
+<button class="post-btn" onclick="sendToSean()">Send To Sean on WhatsApp ✅</button>
+<br><br>
+<button onclick="hideForm()">Cancel</button>
+</div>
+<div class="search">
+<input type="text" id="search" placeholder="Search - e.g. iPhone, shoes, PS4..." onkeyup="filter()">
+</div>
+<div class="buttons">
+<button class="active" onclick="show('all',this)">All</button>
+<button onclick="show('clothes',this)">Clothes</button>
+<button onclick="show('phones',this)">Phones</button>
+<button onclick="show('games',this)">Games</button>
+<button onclick="show('other',this)">Other</button>
+</div>
+<div class="grid" id="grid">
+<div class="card" data-cat="phones">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
+<div><h3>iPhone 11 - 128GB</h3><p>Phones • Kampala • Good condition</p><p class="price">UGX 650,000 or Trade</p><a class="trade-btn" href="https://wa.me/256791523390?text=Hi Sean24/7, I want to trade for your iPhone 11">Trade on WhatsApp</a></div>
+</div>
+<div class="card" data-cat="clothes">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+<div><h3>Nike Air Force 1 - Size 42</h3><p>Clothes • Ntinda • Almost new</p><p class="price">UGX 180,000 or Trade</p><a class="trade-btn" href="https://wa.me/256791523390?text=Hi Sean24/7, I want to trade for the Nike AF1">Trade on WhatsApp</a></div>
+</div>
+<div class="card" data-cat="games">
+<img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400">
+<div><h3>PS4 Controller + 2 Games</h3><p>Games • Kisaasi • Working perfect</p><p class="price">UGX 150,000 or Trade</p><a class="trade-btn" href="https://wa.me/256791523390?text=Hi Sean24/7, I want to trade for the PS4 controller">Trade on WhatsApp</a></div>
+</div>
+<div class="card" data-cat="other">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+<div><h3>Headphones - Bluetooth</h3><p>Other • Makerere • New</p><p class="price">UGX 90,000 or Trade</p><a class="trade-btn" href="https://wa.me/256791523390?text=Hi Sean24/7, I want to trade for the headphones">Trade on WhatsApp</a></div>
+</div>
+</div>
+  <div class="card" data-cat="phones">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
+<div><h3>Test Phone</h3><p>UGX 100000 - Kampala</p><p>Seller: Sean</p></div>
+</div>
+<script>
+function show(cat,btn){
+ document.querySelectorAll('.buttons button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('.card').forEach(c=>{
+  c.style.display = (cat=='all' || c.dataset.cat==cat) ? 'block' : 'none';
+ });
+}
+function filter(){
+ let v=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+  c.style.display = c.innerText.toLowerCase().includes(v) ? 'block' : 'none';
+ });
+}
+function showForm(){document.getElementById('formBox').classList.remove('hidden'); window.scrollTo(0,0);}
+function hideForm(){document.getElementById('formBox').classList.add('hidden');}
+function sendToSean(){
+ let n=document.getElementById('sellerName').value;
+ let i=document.getElementById('itemName').value;
+ let c=document.getElementById('itemCat').value;
+ let p=document.getElementById('itemPrice').value;
+ let l=document.getElementById('itemLoc').value;
+ let d=document.getElementById('itemDesc').value;
+ if(!n || !i || !p){alert('Please fill Name, Item Name and Price'); return;}
+ let msg = "Hi Sean24/7! I want to post an item:%0A%0AName: " + encodeURIComponent(n) + "%0AItem: " + encodeURIComponent(i) + "%0ACategory: " + encodeURIComponent(c) + "%0APrice/Trade: " + encodeURIComponent(p) + "%0ALocation: " + encodeURIComponent(l) + "%0ADetails: " + encodeURIComponent(d) + "%0A%0APlease post it for me!";
+ window.open("https://wa.me/256791523390?text=" + msg, "_blank");
+}
+</script>
+</body>
+</html>
